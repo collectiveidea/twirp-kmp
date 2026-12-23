@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 android-gradle-plugin = "9.5.2"
 
 kotlinx-serialization = "1.13.0"
