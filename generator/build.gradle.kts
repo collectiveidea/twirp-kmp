@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -11,6 +13,11 @@ repositories {
 }
 
 description = "Twirp service generator PBandK plugin for use in Kotlin Multiplatform Mobile projects."
+
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
+kotlin {
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+}
 
 dependencies {
     compileOnly(libs.pbandk.runtime)
