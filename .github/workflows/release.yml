@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: macos-latest # macOS is required to publish iOS variants
+    environment: maven-central
+    timeout-minutes: 90
+    permissions:
+      contents: write # to create the GitHub release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the project version
+        run: |
+          version="$(sed -n 's/^version=//p' gradle.properties)"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in gradle.properties"
+            exit 1
+          fi
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Setup Java 24
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 24
+
+      - name: Test
+        run: ./gradlew twirp-kmp-generator:build twirp-kmp-runtime:testAndroidHostTest
+
+      - name: Upload to Sonatype staging
+        run: ./gradlew publish
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+
+      # Sonatype finds the upload by IP address, so this must run in the same job: https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+      - name: Move the upload to the Central Portal
+        run: |
+          curl --silent --show-error --fail-with-body --request POST \
+            --user "$SONATYPE_USERNAME:$SONATYPE_PASSWORD" \
+            "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/com.collectiveidea?publishing_type=user_managed"
+        env:
+          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+
+      - name: Create GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" "generator/build/libs/twirp-kmp-generator-$GITHUB_REF_NAME.jar" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
