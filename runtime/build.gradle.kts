@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
@@ -13,6 +15,8 @@ description = "Runtime for Twirp service generator PBandK plugin for use in Kotl
 
 kotlin {
     explicitApi()
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
     jvmToolchain(24)
 
     // The Android target is configured through the Android-KMP library plugin's nested

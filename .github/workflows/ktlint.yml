@@ -16,10 +16,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: install ktlint 1.8.0
+      - name: install ktlint 2.0.0
         # https://ktlint.github.io/ktlint/latest/install/cli/#download-using-curl
         run: |
-          curl -sSLO https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint
+          curl -sSLO https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint
           chmod a+x ktlint
           mv ktlint /usr/local/bin/
 

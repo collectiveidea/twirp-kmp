@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+ * Update dependencies. See [#35](https://github.com/collectiveidea/twirp-kmp/pull/35).
+   * Bump Kotlin to [2.5.0](https://kotlinlang.org/docs/whatsnew25.html)
+   * Runtime - Bump Ktor to [3.6.3](https://github.com/ktorio/ktor/releases/tag/3.6.3)
+   * Bump AGP to [9.5.3](https://developer.android.com/build/releases/agp-9-5-0-release-notes)
+   * Bump Gradle to [9.9.4](https://docs.gradle.org/9.9.4/release-notes.html)
+   * Bump ktlint to [2.0.0](https://github.com/ktlint/ktlint/releases/tag/2.0.0)
+   * kotlinx-serialization and pbandk were already on their latest releases, [1.13.0](https://github.com/Kotlin/kotlinx.serialization/releases/tag/v1.13.0) and [0.16.0](https://github.com/streem/pbandk/releases/tag/v0.16.0).
+ * Compile with Kotlin's [unused return value checker](https://kotlinlang.org/docs/unused-return-value-checker.html) in full mode. Kotlin can now warn when a caller ignores a value that the runtime returns. See [#35](https://github.com/collectiveidea/twirp-kmp/pull/35).
+
 ## [1.1.1] - 2026-11-20
 
  * Generator - Lowercase generated method names the same way in every locale, so e.g. an `Index` RPC no longer generates `ındex` under a Turkish default locale. See [#31](https://github.com/collectiveidea/twirp-kmp/pull/31).
