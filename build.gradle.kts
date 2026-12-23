@@ -18,9 +18,9 @@ allprojects {
 // Patched versions of JS test-toolchain packages that Ktor (ws) and mocha (diff, serialize-javascript) pin below their security fixes; drop each once its upstream pin reaches it.
 plugins.withType<YarnPlugin> {
     the<YarnRootExtension>().apply {
-        resolution("ws", "8.21.3")
+        resolution("ws", "8.23.1")
         resolution("diff", "8.0.4")
-        resolution("serialize-javascript", "7.1.4")
+        resolution("serialize-javascript", "7.1.5")
     }
 }
 
