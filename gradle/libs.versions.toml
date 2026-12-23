@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-android-gradle-plugin = "9.5.2"
+android-gradle-plugin = "9.5.3"
 
 kotlinx-serialization = "1.13.0"
 ktor = "3.6.3"
